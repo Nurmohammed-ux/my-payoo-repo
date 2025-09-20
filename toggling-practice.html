@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Button Toggling</title>
+</head>
+<body>
+    <h1 id="heading1">This is Heading 1</h1> 
+    <h1 id="heading2">This is Heading 2</h1> 
+
+    <button id="button1">Button 1</button>
+    <button id="button2">Button 2</button>
+
+    <script>
+
+        document.getElementById('button1')
+        .addEventListener('click', function(){
+            document
+            .getElementById('heading2').style.display = 'none';
+
+            document.getElementById("heading1")
+            .style.display = "block";
+        })
+
+        document.getElementById('button2')
+        .addEventListener('click', function(){
+            document
+            .getElementById('heading1').style.display = 'none';
+
+            document.getElementById("heading2")
+            .style.display = "block";
+            
+        })
+    </script>
+</body>
+</html>

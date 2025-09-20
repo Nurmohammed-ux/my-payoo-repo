@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Main Page</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/daisyui@5"
+      rel="stylesheet"
+      type="text/css"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+  </head>
+  <body class="bg-[#f4f5f7] w-[450px] mx-auto">
+    <nav class="bg-white flex flex-row justify-between items-center py-3 border-b-1 border-gray-300">
+      <div class="flex flex-row items-center py-2.5 pl-6">
+        <img class="h-12" src="./Group.png" alt="logo" />
+        <div class="ml-2">
+          <h2 class="text-[18px] font-extrabold">
+            $<span id="available-balance">45000</span>
+          </h2>
+          <p class="text-[14px] text-gray-400 font-normal">Available Balance</p>
+        </div>
+      </div>
+      <div>
+        <button
+          class="btn bg-white border border-gray-200 text-[14px] text-gray-400 font-normal mr-6 py-2 px-3 rounded-lg"
+        >
+          <i class="fa-solid fa-arrow-right-from-bracket rotate-180"></i>Log Out
+        </button>
+      </div>
+    </nav>
+
+    <!-- Welcome Section -->
+    <section class="bg-white px-6 pt-8 pb-6 rounded-b-2xl">
+      <h1 class="text-2xl font-bold mb-2">🔥 Welcome to Payooo!</h1>
+      <p class="text-base text-gray-400 font-normal">
+        Enjoy easy and convenient financial services with us. Cashout charge is
+        low and
+      </p>
+
+      <div class="my-6 grid grid-cols-3 gap-4">
+        <div class="item w-[123px] h-[90px] border border-gray-200 rounded-xl">
+          <img class="px-[49.5px] pt-5 pb-2" src="./wallet1.png" alt="wallet" />
+          <p class="text-[14px] text-gray-600 font-normal pl-[26px] pb-5">
+            Add Money
+          </p>
+        </div>
+        <div class="item w-[123px] h-[90px] border border-gray-200 rounded-xl">
+          <img class="px-[49.5px] pt-5 pb-2" src="./send1.png" alt="send" />
+          <p class="text-[14px] text-gray-600 font-normal px-[35.5px] pb-5">
+            Cashout
+          </p>
+        </div>
+        <div class="item w-[123px] h-[90px] border border-gray-200 rounded-xl">
+          <img class="px-[49.5px] pt-5 pb-2" src="money1.png" alt="money" />
+          <p class="text-[14px] text-gray-600 font-normal pl-3.5 pb-5">
+            Transfer Money
+          </p>
+        </div>
+        <div class="item w-[123px] h-[90px] border border-gray-200 rounded-xl">
+          <img class="px-[49.5px] pt-5 pb-2" src="./bonus1.png" alt="bonus" />
+          <p class="text-[14px] text-gray-600 font-normal px-7 pb-5">
+            Get Bonus
+          </p>
+        </div>
+        <div class="item w-[123px] h-[90px] border border-gray-200 rounded-xl">
+          <img class="px-[49.5px] pt-5 pb-2" src="./purse1.png" alt="purse" />
+          <p class="text-[14px] text-gray-600 font-normal px-[38px] pb-5">
+            Pay Bill
+          </p>
+        </div>
+        <div class="item w-[123px] h-[90px] border border-gray-200 rounded-xl">
+          <img
+            class="px-[49.5px] pt-5 pb-2"
+            src="./transaction1.png"
+            alt="Transaction"
+          />
+          <p class="text-[14px] text-gray-600 font-normal px-6 pb-5">
+            Transactions
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest payment section -->
+     <section class="px-6 pb-6">
+        <h2 class="text-lg font-semibold my-5">Latest Payment <span class="text-[14px] font-normal text-gray-400 ml-[223px]">View All</span></h2>
+        <div>
+            <div class="flex flex-row bg-white rounded-2xl">
+                <img class="my-[13px] ml-4 mr-3 border-[12px] border-[#f4f5f7] rounded-full" src="./wallet1.png" alt="wallet">
+                <div>
+                    <h3 class="text-base font-semibold mt-3">Electricity Bill</h3>
+                    <p class="text-[12px] text-gray-500 font-normal mt-1.5">Today 01:44 AM</p>
+                </div>
+                <div tabindex="0" role="button" class="btn btn-ghost btn-sm ml-[174px] text-gray-500 mt-6">
+    <i class="fa-solid fa-ellipsis-vertical"></i>
+  </div>
+            </div>
+            <div class="flex flex-row bg-white rounded-2xl my-3">
+                <img class="my-[13px] ml-4 mr-3 border-[12px] border-[#f4f5f7] rounded-full"  src="./wallet1.png" alt="wallet">
+                <div>
+                    <h3 class="text-base font-semibold mt-3">Bank Deposit</h3>
+                    <p class="text-[12px] text-gray-500 font-normal mt-1.5">Today 01:44 AM</p>
+                </div>
+                <div tabindex="0" role="button" class="btn btn-ghost btn-sm ml-[176px] text-gray-500 mt-6">
+    <i class="fa-solid fa-ellipsis-vertical"></i>
+  </div>
+            </div>
+            <div class="flex flex-row bg-white rounded-2xl my-3">
+                <img class="my-[13px] ml-4 mr-3 border-[12px] border-[#f4f5f7] rounded-full"  src="./wallet1.png" alt="wallet">
+                <div>
+                    <h3 class="text-base font-semibold mt-3">Mobile Recharge</h3>
+                    <p class="text-[12px] text-gray-500 font-normal mt-1">Today 01:44 AM</p>
+                </div>
+                <div tabindex="0" role="button" class="btn btn-ghost btn-sm ml-[151px] text-gray-500 mt-6">
+    <i class="fa-solid fa-ellipsis-vertical"></i>
+  </div>
+            </div>
+            <div class="flex flex-row bg-white rounded-2xl my-3">
+                <img class="my-[13px] ml-4 mr-3 border-[12px] border-[#f4f5f7] rounded-full"  src="./wallet1.png" alt="wallet">
+                <div>
+                    <h3 class="text-base font-semibold mt-3">Gas Bill</h3>
+                    <p class="text-[12px] text-gray-500 font-normal mt-1">Today 01:44 AM</p>
+                </div>
+                <div tabindex="0" role="button" class="btn btn-ghost btn-sm ml-[190px] text-gray-500 mt-6">
+    <i class="fa-solid fa-ellipsis-vertical"></i>
+  </div>
+            </div>
+        </div>
+     </section>
+  </body>
+</html>
