@@ -1,14 +1,55 @@
 // Log out functionality
 
-document.getElementById('logout-btn')
-.addEventListener('click', function(){
-    window.location.href = "./index.html";
-})
+document.getElementById("logout-btn").addEventListener("click", function () {
+  window.location.href = "./index.html";
+});
 
-
-// Add money functionality
 
 const validPin = 1234;
+
+// Functions to get input Values
+function getInputValueNumber(id) {
+  const inputField = document.getElementById(id);
+  const inputFieldValue = inputField.value;
+  const inputFieldValueNumber = parseInt(inputFieldValue);
+  return inputFieldValueNumber;
+}
+
+function getInputValue(id) {
+  const inputField = document.getElementById(id);
+  const inputFieldValue = inputField.value;
+  return inputFieldValue;
+}
+
+// Functions to get input Texts
+
+function getInnerText(id) {
+  const element = document.getElementById(id);
+  const elementValue = element.innerText;
+  const elementValueNumber = parseInt(elementValue);
+  return elementValueNumber;
+}
+
+// Function to set innerText
+
+function setInnerText(value) {
+  const availableBalanceElement = document.getElementById("available-balance");
+  availableBalanceElement.innerText = value;
+}
+
+// Function to Toggle
+
+function handleToggle(id) {
+  const forms = document.getElementsByClassName("form");
+
+  for (const form of forms) {
+    form.style.display = "none";
+  }
+
+  document.getElementById(id).style.display = "block";
+}
+
+// Add money functionality
 
 document
   .getElementById("add-money-btn")
@@ -16,21 +57,17 @@ document
     event.preventDefault();
     // console.log('event happen');
 
-    const bankName = document.getElementById("bank-name").value;
-    const bankAccountNumber = document.getElementById(
-      "bank-account-number"
-    ).value;
-    const addAmount = parseInt(document.getElementById("add-amount").value);
-    const addPin = parseInt(document.getElementById("add-pin").value);
+    const bankName = getInputValue("bank-name");
+    const bankAccountNumber = getInputValue("bank-account-number");
+    const addAmount = getInputValueNumber("add-amount");
+    const addPin = getInputValueNumber("add-pin");
 
-    const availableBalance = parseInt(
-      document.getElementById("available-balance").innerText
-    );
+    const availableBalance = getInnerText("available-balance");
 
     // console.log(availableBalance);
 
-    if (bankName === "" ){
-      alert('You have to fill Select to pay field');
+    if (bankName === "") {
+      alert("You have to fill Select to pay field");
       return;
     }
 
@@ -46,8 +83,7 @@ document
 
     const totalNewAvailableBalance = availableBalance + addAmount;
 
-    document.getElementById("available-balance").innerText =
-      totalNewAvailableBalance;
+    setInnerText(totalNewAvailableBalance);
   });
 
 // CashOut money functionality
@@ -59,19 +95,15 @@ document
 
     // console.log('withdraw btn clicked');
 
-    const agentNumber = document.getElementById("agent-number").value;
-    const cashOutAmount = parseInt(
-      document.getElementById("cash-out-amount").value
-    );
-    const cashOutPin = parseInt(document.getElementById("cashout-pin").value);
+    const agentNumber = getInputValue("agent-number");
+    const cashOutAmount = getInputValueNumber("cash-out-amount");
+    const cashOutPin = getInputValueNumber("cashout-pin");
 
-    const availableBalance = parseInt(
-      document.getElementById("available-balance").innerText
-    );
+    const availableBalance = getInnerText("available-balance");
 
     if (agentNumber.length < 11) {
-        alert("please,provide a valid agent number");
-        return;
+      alert("please,provide a valid agent number");
+      return;
     }
 
     if (cashOutPin !== validPin) {
@@ -81,54 +113,48 @@ document
 
     const totalNewAvailableBalance = availableBalance - cashOutAmount;
 
-    document.getElementById("available-balance").innerText =
-      totalNewAvailableBalance;
-
+    setInnerText(totalNewAvailableBalance);
   });
 
+// Transfer Money functionality
 
-  // Transfer Money functionality
+document.getElementById("send-btn").addEventListener("click", function (event) {
+  event.preventDefault();
 
-  document.getElementById('send-btn')
-  .addEventListener('click', function(event){
-    event.preventDefault();
+  // console.log('transfer btn clicked');
 
-    // console.log('transfer btn clicked');
+  const userAccountNumber = getInputValue("user-account-number");
+  const transferAmount = getInputValueNumber("transfer-amount");
+  const transferPin = getInputValueNumber("transfer-pin");
 
-    const userAccountNumber = document.getElementById('user-account-number').value;
-    const transferAmount = parseInt(document.getElementById('transfer-amount').value);
-    const transferPin = parseInt(document.getElementById("transfer-pin").value);
+  const availableBalance = getInnerText("available-balance");
 
-    const availableBalance = parseInt(document.getElementById('available-balance').innerText);
+  if (userAccountNumber.length < 11) {
+    alert("please,provide a valid agent number");
+    return;
+  }
 
-    if (userAccountNumber.length < 11) {
-        alert("please,provide a valid agent number");
-        return;
-    }
+  if (transferPin !== validPin) {
+    alert("Please,provide valid pin");
+    return;
+  }
 
-    if (transferPin !== validPin) {
-      alert("Please,provide valid pin");
-      return;
-    }
+  const totalNewAvailableBalance = availableBalance - transferAmount;
 
-    const totalNewAvailableBalance = availableBalance - transferAmount;
+  setInnerText(totalNewAvailableBalance);
+});
 
-    document.getElementById("available-balance").innerText =
-      totalNewAvailableBalance;
-
-  })
-
-
-  // Get Bonus functionality
-  document.getElementById('bonus-btn')
-   .addEventListener('click', function(enter){
+// Get Bonus functionality
+document
+  .getElementById("bonus-btn")
+  .addEventListener("click", function (enter) {
     enter.preventDefault();
 
     // console.log('get bonus btn clicked');
 
-    const bonusCoupon = document.getElementById("get-bonus-coupon").value;
+    const bonusCoupon = getInputValueNumber("get-bonus-coupon");
     const bonusAmount = 20;
-    const availableBalance = parseInt(document.getElementById('available-balance').innerText);
+    const availableBalance = getInnerText("available-balance");
 
     if (bonusCoupon === "") {
       alert("You have no Coupon,today.");
@@ -137,34 +163,32 @@ document
 
     const totalNewAvailableBalance = availableBalance + bonusAmount;
 
-    document.getElementById("available-balance").innerText =
-    totalNewAvailableBalance;
+    setInnerText(totalNewAvailableBalance);
+  });
 
-   })
-
-
-  //  Pay Bill functionality
-  document.getElementById("pay-money-btn")
-  .addEventListener('click', function(event){
+//  Pay Bill functionality
+document
+  .getElementById("pay-money-btn")
+  .addEventListener("click", function (event) {
     event.preventDefault();
 
     // console.log('Pay bill btn clicked')
 
-    const paymentGetaway = document.getElementById('payment-getaway').value;
-    const billerAccountNumber = document.getElementById("biller-account-number").value;
-    const payAmount = parseInt(document.getElementById("pay-amount").value);
-    const paymentPin = parseInt(document.getElementById("payment-pin").value);
+    const paymentGetaway = getInputValue("payment-getaway");
+    const billerAccountNumber = getInputValue("biller-account-number");
+    const payAmount = getInputValueNumber("pay-amount");
+    const paymentPin = getInputValueNumber("payment-pin");
 
-    const availableBalance = parseInt(document.getElementById('available-balance').innerText);
+    const availableBalance = getInnerText("available-balance");
 
-    if (paymentGetaway == "" ){
-      alert('You have to fill Select to pay field');
+    if (paymentGetaway == "") {
+      alert("You have to fill Select to pay field");
       return;
     }
 
     if (billerAccountNumber.length < 11) {
-        alert("Please,provide valid account number");
-        return;
+      alert("Please,provide valid account number");
+      return;
     }
 
     if (paymentPin !== validPin) {
@@ -174,74 +198,39 @@ document
 
     const totalNewAvailableBalance = availableBalance - payAmount;
 
-    document.getElementById("available-balance").innerText =
-    totalNewAvailableBalance;
-
-  })
-
+    setInnerText(totalNewAvailableBalance);
+  });
 
 // Toggling Feature
 
-document.getElementById("add-btn").addEventListener("click", function () {
-  document.getElementById("cashout-money").style.display = "none";
-  document.getElementById("latest-payment").style.display = "none";
-  document.getElementById("transfer-money").style.display = "none";
-  document.getElementById("get-bonus").style.display = "none";
-  document.getElementById("pay-bill").style.display = "none";
-  document.getElementById("transaction-history").style.display = "none";
-  document.getElementById("add-money").style.display = "block";
+document.getElementById("add-btn")
+ .addEventListener("click", function () {
+  handleToggle("add-money");
 });
 
-document.getElementById("cash-out-btn").addEventListener("click", function () {
-  document.getElementById("add-money").style.display = "none";
-  document.getElementById("latest-payment").style.display = "none";
-  document.getElementById("transfer-money").style.display = "none";
-  document.getElementById("get-bonus").style.display = "none";
-  document.getElementById("pay-bill").style.display = "none";
-  document.getElementById("transaction-history").style.display = "none";
-  document.getElementById("cashout-money").style.display = "block";
+document.getElementById("cash-out-btn")
+ .addEventListener("click", function () {
+  handleToggle("cashout-money");
 });
 
-  document.getElementById('transfer-money-btn')
-  .addEventListener('click', function(){
-    document.getElementById("add-money").style.display = "none";
-  document.getElementById("latest-payment").style.display = "none";
-  document.getElementById("cashout-money").style.display = "none";
-  document.getElementById("get-bonus").style.display = "none";
-  document.getElementById("pay-bill").style.display = "none";
-  document.getElementById("transaction-history").style.display = "none";
-  document.getElementById("transfer-money").style.display = "block";
-  })
+document
+  .getElementById("transfer-money-btn")
+  .addEventListener("click", function () {
+    handleToggle("transfer-money");
+  });
 
-  document.getElementById("get-bonus-btn")
-  .addEventListener('click', function(){
-    document.getElementById("add-money").style.display = "none";
-  document.getElementById("latest-payment").style.display = "none";
-  document.getElementById("cashout-money").style.display = "none";
-  document.getElementById("transfer-money").style.display = "none";
-  document.getElementById("pay-bill").style.display = "none";
-  document.getElementById("transaction-history").style.display = "none";
-  document.getElementById("get-bonus").style.display = "block";
-  })
+document.getElementById("get-bonus-btn")
+ .addEventListener("click", function () {
+  handleToggle("get-bonus");
+});
 
-  document.getElementById("pay-bill-btn")
-  .addEventListener('click', function(){
-    document.getElementById("add-money").style.display = "none";
-  document.getElementById("latest-payment").style.display = "none";
-  document.getElementById("cashout-money").style.display = "none";
-  document.getElementById("transfer-money").style.display = "none";
-  document.getElementById("get-bonus").style.display = "none";
-  document.getElementById("transaction-history").style.display = "none";
-  document.getElementById("pay-bill").style.display = "block";
-  })
+document.getElementById("pay-bill-btn")
+ .addEventListener("click", function () {
+  handleToggle("pay-bill");
+});
 
-  document.getElementById("transaction-btn")
-  .addEventListener('click', function(){
-    document.getElementById("add-money").style.display = "none";
-  document.getElementById("latest-payment").style.display = "none";
-  document.getElementById("cashout-money").style.display = "none";
-  document.getElementById("transfer-money").style.display = "none";
-  document.getElementById("get-bonus").style.display = "none";
-  document.getElementById("pay-bill").style.display = "none";
-  document.getElementById("transaction-history").style.display = "block";
-  })
+document
+  .getElementById("transaction-btn")
+  .addEventListener("click", function () {
+    handleToggle("transaction-history");
+  });
